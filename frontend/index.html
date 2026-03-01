@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Barber | Randevu</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Prime Barber</p>
+        <h1>Saç ve sakal randevunuzu saniyeler içinde alın</h1>
+        <p>Konum, galeri, hakkında ve canlı randevu takvimi tek ekranda.</p>
+        <div class="hero-actions">
+          <span id="whoami" class="muted light"></span>
+          <button id="logoutBtn" class="secondary">Çıkış Yap</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" id="aboutSection">
+        <h2>Hakkımızda</h2>
+        <p id="aboutText">Yükleniyor...</p>
+      </section>
+
+      <section class="card" id="gallerySection">
+        <h2>Salon Fotoğrafları</h2>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <section class="card" id="locationSection">
+        <h2>Konum</h2>
+        <p id="address"></p>
+        <iframe id="mapFrame" title="Harita"></iframe>
+      </section>
+
+      <section class="card grid-2">
+        <div>
+          <h2>Kayıt Ol</h2>
+          <form id="registerForm" class="form">
+            <input type="text" name="name" placeholder="Ad Soyad" required />
+            <input type="text" name="phone" placeholder="Telefon" required />
+            <input type="password" name="password" placeholder="Şifre (en az 6)" required />
+            <button type="submit">Kayıt Ol</button>
+          </form>
+        </div>
+        <div>
+          <h2>Giriş Yap</h2>
+          <form id="loginForm" class="form">
+            <input type="text" name="phone" placeholder="Telefon" required />
+            <input type="password" name="password" placeholder="Şifre" required />
+            <button type="submit">Giriş Yap</button>
+          </form>
+          <p class="muted">Admin demo: 05000000000 / admin123</p>
+        </div>
+      </section>
+
+      <section class="card" id="appointmentSection">
+        <h2>Randevu Al</h2>
+        <form id="appointmentForm" class="form-inline">
+          <input type="date" id="appointmentDate" required />
+          <select id="appointmentTime" required></select>
+          <input type="text" id="appointmentNote" placeholder="Not (opsiyonel)" />
+          <button type="submit">Randevu Oluştur</button>
+        </form>
+        <p class="muted">Dolu ve admin tarafından kapatılan saatler otomatik devre dışı kalır.</p>
+      </section>
+
+      <section class="card" id="myAppointmentsSection">
+        <h2>Randevularım</h2>
+        <div id="myAppointments"></div>
+      </section>
+
+      <section class="card" id="adminSection">
+        <h2>Admin Paneli</h2>
+
+        <h3>Randevu Listesi</h3>
+        <div class="form-inline">
+          <input type="date" id="adminDate" />
+          <button id="refreshAdmin">Randevuları Getir</button>
+          <button id="runReminders" class="secondary">Hatırlatmaları Şimdi Çalıştır</button>
+        </div>
+        <div id="adminAppointments"></div>
+
+        <h3>Slot Kapat / Aç</h3>
+        <form id="blockSlotForm" class="form-inline">
+          <input type="date" id="blockDate" required />
+          <input type="time" id="blockTime" required />
+          <button type="submit">Slotu Kapat</button>
+        </form>
+        <div id="blockedSlots"></div>
+
+        <h3>Salon Ayarları</h3>
+        <form id="settingsForm" class="form grid-2">
+          <input type="text" id="businessName" placeholder="Salon adı" />
+          <input type="text" id="businessAddress" placeholder="Adres" />
+          <input type="text" id="mapEmbedUrl" placeholder="Google maps embed URL" />
+          <input type="number" id="workStart" placeholder="Açılış saati" min="0" max="23" />
+          <input type="number" id="workEnd" placeholder="Kapanış saati" min="0" max="23" />
+          <select id="slotMinutes">
+            <option value="15">15 dk</option>
+            <option value="30">30 dk</option>
+            <option value="45">45 dk</option>
+            <option value="60">60 dk</option>
+          </select>
+          <input type="number" id="maxAppointmentsPerSlot" min="1" max="10" placeholder="Slot kapasitesi" />
+          <input type="number" id="reminderMinutesBefore" min="5" max="1440" placeholder="Hatırlatma dakikası" />
+          <textarea id="aboutInput" placeholder="Hakkımızda"></textarea>
+          <textarea id="photosInput" placeholder="Foto URL (her satıra bir URL)"></textarea>
+          <button type="submit">Ayarları Kaydet</button>
+        </form>
+
+        <h3>Mesaj Kayıtları</h3>
+        <div id="adminMessages"></div>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

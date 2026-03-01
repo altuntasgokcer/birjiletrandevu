@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  customer
+}
+
+enum AppointmentStatus {
+  booked
+  cancelled
+  completed
+}
+
+enum MessageStatus {
+  pending
+  sent
+  failed
+}
+
+model User {
+  id           String   @id
+  name         String
+  phone        String   @unique
+  role         UserRole
+  passwordHash String
+  passwordSalt String
+  createdAt    DateTime @default(now())
+
+  appointments Appointment[]
+}
+
+model Appointment {
+  id            String            @id
+  customerId    String
+  barberId      String?
+  barberName    String?
+  customerName  String
+  customerPhone String
+  date          String
+  time          String
+  note          String
+  status        AppointmentStatus @default(booked)
+  createdAt     DateTime          @default(now())
+  remindedAt    DateTime?
+
+  customer User @relation(fields: [customerId], references: [id])
+  barber   Barber? @relation(fields: [barberId], references: [id])
+
+  messages Message[]
+
+  @@index([date, time])
+  @@index([barberId])
+  @@index([customerId])
+}
+
+model Message {
+  id             String        @id
+  appointmentId  String
+  phone          String
+  text           String
+  automated      Boolean       @default(false)
+  status         MessageStatus @default(pending)
+  provider       String
+  providerDetail String
+  sentAt         DateTime      @default(now())
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+
+  @@index([sentAt])
+}
+
+model AppSettings {
+  id                     Int    @id @default(1)
+  businessName           String
+  address                String
+  about                  String
+  mapEmbedUrl            String
+  photosJson             String
+  workStart              Int
+  workEnd                Int
+  slotMinutes            Int
+  maxAppointmentsPerSlot Int
+  reminderMinutesBefore  Int
+}
+
+model BlockedSlot {
+  id       String @id
+  date     String
+  time     String
+  barberId String?
+  barber   Barber? @relation(fields: [barberId], references: [id])
+
+  @@index([date, time])
+  @@index([barberId])
+  @@index([date, time, barberId])
+}
+
+model Barber {
+  id        String   @id
+  name      String
+  workStart Int
+  workEnd   Int
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  appointments Appointment[]
+  blockedSlots BlockedSlot[]
+
+  @@unique([name])
+}

@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Salon Admin",
+      "phone": "05000000000",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "usr-1771684082891",
+      "name": "Test User",
+      "phone": "0571684082",
+      "password": "secret12",
+      "role": "customer"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt-1771684082968",
+      "customerId": "usr-1771684082891",
+      "customerName": "Test User",
+      "customerPhone": "0571684082",
+      "date": "2026-02-22",
+      "time": "09:00",
+      "note": "Test",
+      "status": "booked",
+      "createdAt": "2026-02-21T14:28:02.968Z",
+      "remindedAt": null
+    }
+  ],
+  "messages": []
+}
